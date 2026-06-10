@@ -1,9 +1,10 @@
 /**
  * Tailwind v4 entry point.
  *
- * Design tokens are aligned with the marketing site: cool-grey OKLCH
- * neutrals (`--color-ink-*`, `--color-surface-*`), a single desaturated
- * electric-blue accent, and pill-shaped primary buttons with a spring
+ * Design tokens are aligned with the marketing site: cool-platinum OKLCH
+ * neutrals (`--color-ink-*`, `--color-surface-*`), a single precise
+ * sapphire accent, a brushed-metal material layer (`--surface-*`,
+ * `--accent-glow`) and pill-shaped primary buttons with a spring
  * transition. Light is the default; `.dark` on any ancestor flips the
  * palette (and so does `prefers-color-scheme: dark`).
  */
@@ -25,28 +26,35 @@
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Ink scale — cool grey neutrals, matches the site's --color-ink-* */
-  --color-ink: oklch(0.16 0.005 260);
-  --color-ink-muted: oklch(0.42 0.005 260);
-  --color-ink-subtle: oklch(0.55 0.005 260);
+  /* Ink scale — cool platinum neutrals, matches the site's --color-ink-* */
+  --color-ink: oklch(0.15 0.006 264);
+  --color-ink-muted: oklch(0.42 0.006 264);
+  --color-ink-subtle: oklch(0.55 0.005 264);
 
   /* Surfaces */
-  --color-surface: oklch(0.99 0.002 260);
+  --color-surface: oklch(0.992 0.0015 264);
   --color-surface-elev: oklch(1 0 0);
-  --color-surface-sunken: oklch(0.97 0.003 260);
-  --color-line: oklch(0.88 0.004 260);
-  --color-line-strong: oklch(0.7 0.005 260);
+  --color-surface-sunken: oklch(0.972 0.003 264);
+  --color-line: oklch(0.88 0.004 264);
+  --color-line-strong: oklch(0.7 0.005 264);
 
-  /* Soft accent — desaturated electric blue, same hue/chroma as the site */
-  --color-accent-50: oklch(0.97 0.02 240);
-  --color-accent-100: oklch(0.94 0.04 240);
-  --color-accent-200: oklch(0.88 0.06 240);
-  --color-accent-300: oklch(0.78 0.08 240);
-  --color-accent-400: oklch(0.65 0.08 240);
-  --color-accent-500: oklch(0.52 0.08 240);
-  --color-accent-600: oklch(0.45 0.08 240);
-  --color-accent-700: oklch(0.38 0.08 240);
-  --color-accent-soft: oklch(0.52 0.08 240 / 0.12);
+  /* Sapphire accent — a precise jewel accent, same hue/chroma as the site */
+  --color-accent-50: oklch(0.97 0.03 248);
+  --color-accent-100: oklch(0.94 0.06 248);
+  --color-accent-200: oklch(0.88 0.09 248);
+  --color-accent-300: oklch(0.78 0.12 248);
+  --color-accent-400: oklch(0.64 0.14 248);
+  --color-accent-500: oklch(0.5 0.14 248);
+  --color-accent-600: oklch(0.45 0.15 248);
+  --color-accent-700: oklch(0.38 0.13 248);
+  --color-accent-soft: oklch(0.5 0.14 248 / 0.12);
+
+  /* Premium materials (light): lit top edge + layered tinted shadow */
+  --surface-highlight: oklch(1 0 0 / 0.8);
+  --surface-shadow:
+    0 1px 2px oklch(0.2 0.02 264 / 0.05), 0 10px 30px -16px oklch(0.2 0.02 264 / 0.18),
+    0 30px 60px -34px oklch(0.2 0.02 264 / 0.2);
+  --accent-glow: oklch(0.5 0.14 248 / 0.22);
 
   /* Ambient backdrop tokens — feed DotGrid + vignette + grain overlays. */
   --color-dot: 0.28 0.004 260;
@@ -97,25 +105,44 @@
       opacity: 0.6;
     }
   }
+  @keyframes btn-sheen {
+    0% {
+      transform: translateX(-180%) skewX(-12deg);
+      opacity: 0;
+    }
+    18% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(340%) skewX(-12deg);
+      opacity: 0;
+    }
+  }
 }
 
 /* Dark mode — automatic via media query, plus manual `.dark` toggle. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-ink: oklch(0.96 0.003 260);
-    --color-ink-muted: oklch(0.62 0.004 260);
-    --color-ink-subtle: oklch(0.42 0.004 260);
+    --color-ink: oklch(0.97 0.004 260);
+    --color-ink-muted: oklch(0.63 0.006 262);
+    --color-ink-subtle: oklch(0.45 0.006 262);
 
-    --color-surface: oklch(0.07 0.005 280);
-    --color-surface-elev: oklch(0.11 0.008 280);
-    --color-surface-sunken: oklch(0.05 0.005 280);
-    --color-line: oklch(0.18 0.004 260);
-    --color-line-strong: oklch(0.3 0.004 260);
+    --color-surface: oklch(0.065 0.007 270);
+    --color-surface-elev: oklch(0.105 0.01 270);
+    --color-surface-sunken: oklch(0.045 0.006 270);
+    --color-line: oklch(0.19 0.007 266);
+    --color-line-strong: oklch(0.31 0.006 264);
 
-    --color-accent-500: oklch(0.78 0.05 240);
-    --color-accent-600: oklch(0.7 0.06 240);
-    --color-accent-700: oklch(0.62 0.07 240);
-    --color-accent-soft: oklch(0.78 0.05 240 / 0.14);
+    --color-accent-500: oklch(0.72 0.13 245);
+    --color-accent-600: oklch(0.66 0.14 245);
+    --color-accent-700: oklch(0.6 0.14 245);
+    --color-accent-soft: oklch(0.72 0.13 245 / 0.14);
+
+    --surface-highlight: oklch(1 0 0 / 0.08);
+    --surface-shadow:
+      0 1px 2px oklch(0 0 0 / 0.4), 0 14px 40px -18px oklch(0 0 0 / 0.6),
+      0 40px 90px -50px oklch(0 0 0 / 0.72);
+    --accent-glow: oklch(0.72 0.13 245 / 0.3);
 
     --color-dot: 0.92 0.004 260;
     --vignette-stop: oklch(0.06 0.004 260 / 0.55);
@@ -126,20 +153,26 @@
 }
 
 .dark {
-  --color-ink: oklch(0.96 0.003 260);
-  --color-ink-muted: oklch(0.62 0.004 260);
-  --color-ink-subtle: oklch(0.42 0.004 260);
+  --color-ink: oklch(0.97 0.004 260);
+  --color-ink-muted: oklch(0.63 0.006 262);
+  --color-ink-subtle: oklch(0.45 0.006 262);
 
-  --color-surface: oklch(0.07 0.005 280);
-  --color-surface-elev: oklch(0.11 0.008 280);
-  --color-surface-sunken: oklch(0.05 0.005 280);
-  --color-line: oklch(0.18 0.004 260);
-  --color-line-strong: oklch(0.3 0.004 260);
+  --color-surface: oklch(0.065 0.007 270);
+  --color-surface-elev: oklch(0.105 0.01 270);
+  --color-surface-sunken: oklch(0.045 0.006 270);
+  --color-line: oklch(0.19 0.007 266);
+  --color-line-strong: oklch(0.31 0.006 264);
 
-  --color-accent-500: oklch(0.78 0.05 240);
-  --color-accent-600: oklch(0.7 0.06 240);
-  --color-accent-700: oklch(0.62 0.07 240);
-  --color-accent-soft: oklch(0.78 0.05 240 / 0.14);
+  --color-accent-500: oklch(0.72 0.13 245);
+  --color-accent-600: oklch(0.66 0.14 245);
+  --color-accent-700: oklch(0.6 0.14 245);
+  --color-accent-soft: oklch(0.72 0.13 245 / 0.14);
+
+  --surface-highlight: oklch(1 0 0 / 0.08);
+  --surface-shadow:
+    0 1px 2px oklch(0 0 0 / 0.4), 0 14px 40px -18px oklch(0 0 0 / 0.6),
+    0 40px 90px -50px oklch(0 0 0 / 0.72);
+  --accent-glow: oklch(0.72 0.13 245 / 0.3);
 
   --color-dot: 0.92 0.004 260;
   --vignette-stop: oklch(0.06 0.004 260 / 0.55);
@@ -182,59 +215,95 @@
 }
 
 @layer components {
-  /* Primary pill button — dark ink on light surface (inverts in dark mode).
-     Same recipe as the site's `.btn-primary`. */
+  /* Primary pill button — a brushed-metal pill (dark ink on light surface,
+     inverts in dark mode): soft gradient fill, lit top edge, tinted layered
+     shadow and a light sweep on hover. Same recipe as the site's
+     `.btn-primary`. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full
-      bg-(--color-ink) text-(--color-surface) text-sm font-medium tracking-[-0.01em]
-      transition-[transform,box-shadow,background-color,color] duration-200
-      cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed
-      border border-transparent;
+    @apply relative isolate inline-flex h-10 items-center justify-center gap-2 overflow-hidden
+      rounded-full border border-transparent bg-(--color-ink) px-5 text-sm font-medium
+      tracking-[-0.01em] text-(--color-surface)
+      transition-[transform,box-shadow,filter] duration-200
+      cursor-pointer disabled:cursor-not-allowed disabled:opacity-50;
+    background-image: linear-gradient(180deg, oklch(1 0 0 / 0.08), transparent 60%);
     box-shadow:
-      0 1px 0 oklch(1 0 0 / 0.1) inset,
-      0 12px 28px -8px oklch(0 0 0 / 0.25);
+      inset 0 1px 0 oklch(1 0 0 / 0.16),
+      0 1px 2px oklch(0 0 0 / 0.16),
+      0 12px 28px -10px oklch(0 0 0 / 0.28);
     transition-timing-function: var(--ease-spring);
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, oklch(1 0 0 / 0.4), transparent);
+    transform: translateX(-180%) skewX(-12deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .btn > * {
+    position: relative;
+    z-index: 2;
   }
   .btn:hover:not(:disabled) {
     transform: translateY(-1px);
-    background: var(--color-ink-muted);
+    filter: brightness(1.05);
+  }
+  .btn:hover:not(:disabled)::after {
+    animation: btn-sheen 0.9s var(--ease-out-quint);
   }
   .btn:active:not(:disabled) {
     transform: translateY(0) scale(0.98);
   }
   .dark .btn {
     box-shadow:
-      0 1px 0 oklch(1 0 0 / 0.1) inset,
-      0 12px 28px -8px oklch(0 0 0 / 0.5);
+      inset 0 1px 0 oklch(1 0 0 / 0.14),
+      0 1px 2px oklch(0 0 0 / 0.3),
+      0 12px 28px -10px oklch(0 0 0 / 0.5);
+  }
+
+  /* The quieter button variants drop the metal fill, sweep and shadow. */
+  .btn-ghost::after,
+  .btn-quiet::after,
+  .btn-danger::after {
+    display: none;
   }
 
   .btn-ghost {
-    @apply bg-transparent border-(--color-line) text-(--color-ink)
-      hover:bg-(--color-surface-sunken) hover:border-(--color-line-strong);
+    @apply border-(--color-line) bg-transparent text-(--color-ink)
+      hover:border-(--color-line-strong) hover:bg-(--color-surface-sunken);
+    background-image: none;
     box-shadow: none;
   }
   .btn-ghost:hover:not(:disabled) {
     transform: none;
+    filter: none;
     background: var(--color-surface-sunken);
   }
 
   .btn-quiet {
-    @apply bg-transparent border-transparent text-(--color-ink-muted)
+    @apply border-transparent bg-transparent text-(--color-ink-muted)
       hover:bg-(--color-surface-sunken) hover:text-(--color-ink);
+    background-image: none;
     box-shadow: none;
   }
   .btn-quiet:hover:not(:disabled) {
     transform: none;
+    filter: none;
     background: var(--color-surface-sunken);
   }
 
   .btn-danger {
-    @apply bg-transparent border-(--color-line) text-red-600
-      hover:bg-red-50 hover:border-red-300 dark:text-red-400 dark:hover:bg-red-950/30;
+    @apply border-(--color-line) bg-transparent text-red-600
+      hover:border-red-300 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30;
+    background-image: none;
     box-shadow: none;
   }
   .btn-danger:hover:not(:disabled) {
     transform: none;
+    filter: none;
   }
 
   .btn-icon {
@@ -265,10 +334,27 @@
     @apply text-xs text-red-600 dark:text-red-400 leading-snug;
   }
 
+  /* Elevated card material: lit top edge + soft layered shadow. */
   .card {
-    @apply rounded-2xl bg-(--color-surface-elev) border border-(--color-line)
-      p-5 flex flex-col gap-4 transition-colors duration-300
+    @apply relative rounded-2xl bg-(--color-surface-elev) border border-(--color-line)
+      p-5 flex flex-col gap-4 transition-[border-color,box-shadow] duration-300
       hover:border-(--color-line-strong);
+    box-shadow:
+      0 1px 2px oklch(0 0 0 / 0.04),
+      0 8px 24px -16px oklch(0 0 0 / 0.12);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 1px 0 var(--surface-highlight);
+    pointer-events: none;
+  }
+  .dark .card {
+    box-shadow:
+      0 1px 2px oklch(0 0 0 / 0.3),
+      0 10px 30px -20px oklch(0 0 0 / 0.5);
   }
 
   .callout {
